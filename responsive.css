@@ -1,0 +1,80 @@
+/* ==========================================================
+   Responsive layouts
+   Mobile first: base styles target 360px to 767px.
+   ========================================================== */
+
+/* Guard against horizontal overflow on every screen size */
+html, body { max-width: 100%; overflow-x: hidden; }
+.section, .hero, .card, .event, .closing__frame { max-width: 100%; }
+
+/* ---------- Tablet: 768px to 1023px ---------- */
+@media (min-width: 768px) {
+  :root { --header-h: 72px; }
+
+  .section { padding-inline: 40px; }
+
+  .hero__art { width: min(70vw, 640px); }
+
+  .countdown { gap: 20px; }
+
+  .events { grid-template-columns: 1fr 1fr; }
+
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .site-nav {
+    position: static;
+    flex-direction: row;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+    gap: 6px;
+  }
+  .site-nav a { border: 0; padding: 8px 12px; font-size: 0.78rem; }
+  .nav-toggle { display: none; }
+}
+
+/* ---------- Desktop: 1024px and above ---------- */
+@media (min-width: 1024px) {
+  .hero { padding-top: calc(var(--header-h) + 40px); }
+
+  .hero__stage {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+    width: 100%;
+  }
+
+  .hero__art { width: 100%; max-width: 620px; justify-self: end; }
+
+  .hero__text { text-align: left; }
+  .names span { display: block; }
+  .names .amp { text-align: left; }
+
+  .interactive-row { flex-direction: row; justify-content: space-between; }
+  .diya { width: 84px; height: 76px; }
+
+  .closing__actions .btn { min-width: 210px; }
+
+  .card { padding: 80px 72px; }
+}
+
+/* Wide screens */
+@media (min-width: 1440px) {
+  .hero__art { max-width: 680px; }
+}
+
+/* Short viewports on phones: keep hero reachable without overflow */
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero { min-height: auto; padding-bottom: 32px; }
+  .hero__stage { gap: 16px; }
+}
+
+/* Touch devices: larger targets */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .icon-btn, .diya, .bell { min-height: 44px; }
+  .diya:hover, .btn:hover, .bell:hover { transform: none; }
+}
